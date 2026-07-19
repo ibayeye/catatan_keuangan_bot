@@ -1,0 +1,19 @@
+version: "3"
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    environment:
+      - N8N_HOST=unsainted-gonzalo-vituperatively.ngrok-free.dev
+      - WEBHOOK_URL=https://unsainted-gonzalo-vituperatively.ngrok-free.dev/
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    environment:
+      - NGROK_AUTHTOKEN=2tnEfTnDZ7d0Ryuhojb6gJCpyMy_zWDQG986sGCT6fp2vjzQ
+    command: http n8n:5678 --domain=unsainted-gonzalo-vituperatively.ngrok-free.dev
+    depends_on:
+      - n8n
